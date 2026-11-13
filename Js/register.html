@@ -10,9 +10,9 @@
     <h1>User Registration</h1>
     <form id="test">
         <label for="flname">UserName:</label><br>
-     <input type="text" id="flname" name="full-name" placeholder="Enter your full name"><br>
+     <input type="text" id="flname" required name="full-name" placeholder="Enter your full name"><br>
      <label for="email" >Email:</label><br>
-     <input type="email"id="email" name="email" placeholder="Enter your Email"><br><br>
+     <input type="email"id="email" name="email" placeholder="Enter your Email" required><br><br>
      <button type="submit" id="button">Register Now</button>
     </form>
     <p id="empty"></p>
@@ -23,7 +23,6 @@
         const message=document.getElementById("empty");
        form.addEventListener("submit",async function (event){
          event.preventDefault();
-
          try {
              const user={
             name:fname.value,
@@ -33,12 +32,13 @@
             method:"POST",
             headers:{"content-type":"application/json"},body:JSON.stringify(user)})
             if(!response.ok)
-            throw new Error("failed to response")
+            throw new Error("Request failed")
         const data=await response.json();
         console.log(data)
             message.textContent="Registration sucessful"
+            form.reset();
          } catch (error) {
-            console.log(error.message)
+            message.textContent=error.message;
          }
            
         }
