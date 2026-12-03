@@ -8,81 +8,63 @@
   <body>
     <p>Rock Paper Scissors</p>
     <button
-      onClick="pickComputerMove();
-     let result='';
-     if(computerMove==='rock')
-     {
-       result='tie';
-     }
-     else if(computerMove==='paper')
-     {
-        result='you lose'
-     }
-     else if(computerMove==='scissors')
-     {
-        result='you win';
-     }
-     alert(`you picked rock and computer picked ${computerMove} and ${result}`);
-    "
+      onClick="playGame('rock')"
     >
       Rock
     </button>
-
+    <button onClick="playGame('paper')">Paper</button>
     <button
       onClick="
-      pickComputerMove();
-     let result='';
-     if(computerMove==='rock')
-     {
-       result='you win';
-     }
-     else if(computerMove==='paper')
-     {
-        result='Tie'
-     }
-     else if(computerMove==='scissors')
-     {
-        result='you lose';
-     }
-     alert(`you picked paper and computer picked ${computerMove} and ${result}`);
+      playGame('Scissors')
     "
     >
-      Paper
-    </button>
-    <button
-      onClick="
-      const computerMove=pickComputerMove();
-     let result='';
-     if(computerMove==='rock')
-     {
-       result='you lose';
-     }
-     else if(computerMove==='paper')
-     {
-        result='you win'
-     }
-     else if(computerMove==='scissors')
-     {
-        result='Tie';
-     }
-     alert(`you picked scissors and computer picked ${computerMove} and ${result}`);
-    ">Scissors
+      Scissors
     </button>
     <script>
-      function pickComputerMove(){
-        let computerMove='';
-        const randomNumber=Math.random();
-    if(randomNumber>=0 && randomNumber<1/3)
-    { computerMove=('rock');}
-    else if (randomNumber>=1/3 && randomNumber<2/3)
-    {
-        computerMove='paper'
-    }
-    else if(randomNumber>=2/3 && randomNumber< 1)
-     {
-        computerMove='scissors'
-     }
-     return computerMove;
+      function playGame(playerMove) {
+        const computerMove = pickComputerMove();
+        let result = "";
+        if (playerMove === "Scissors") {
+          if (computerMove === "rock") {
+            result = "you lose";
+          } else if (computerMove === "paper") {
+            result = "you win";
+          } else if (computerMove === "scissors") {
+            result = "Tie";
+          }
+        } else if (playerMove === 'paper') {
+          if (computerMove === "rock") {
+            result = "you win";
+          } else if (computerMove === "paper") {
+            result = "Tie";
+          } else if (computerMove === "scissors") {
+            result = "you lose";
+          }
+        } else if (playerMove === 'rock') {
+          if (computerMove === "rock") {
+            result = "tie";
+          } else if (computerMove === "paper") {
+            result = "you lose";
+          } else if (computerMove === "scissors") {
+            result = "you win";
+          }
+        }
+
+        alert(
+          `you picked ${playerMove} and computer picked ${computerMove} and ${result}`,
+        );
+      }
+      function pickComputerMove() {
+        let computerMove = "";
+        const randomNumber = Math.random();
+        if (randomNumber >= 0 && randomNumber < 1 / 3) {
+          computerMove = "rock";
+        } else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
+          computerMove = "paper";
+        } else if (randomNumber >= 2 / 3 && randomNumber < 1) {
+          computerMove = "scissors";
+        }
+        return computerMove;
       }
     </script>
   </body>
