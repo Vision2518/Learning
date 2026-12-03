@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head-Tails</title>
+</head>
+<body>
+    <p>Choose between head and tail</p>
+    <button onClick="guess='heads';console.log(guess)
+    randomNumber=Math.random();
+ if(randomNumber<0.5){
+    results=('heads')
+ }
+ else {
+    results=('tails')
+ }
+if(guess===results){
+    alert(`computer choosed ${results}.you win`)
+}
+else{
+    alert(`computer choosed ${results}. you lose`)
+}
+    ">Head</button>
+    <button onClick="guess='tails';
+    randomNumber=Math.random();
+ (randomNumber<0.5?results='heads':results='tails')
+    
+ 
+if(guess===results){
+    alert(`computer choosed ${results}.you win`)
+}
+else{
+    alert(`computer choosed ${results}. you lose`)
+}
+    console.log(guess)">Tail</button>
+<script>
+    let randomNumber;
+    let results;
+    let guess;
+</script>
+</body>
+</html>
